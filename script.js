@@ -1,331 +1,234 @@
-// ========================================
-// Portfolio Website - Main JavaScript
-// ========================================
+// ==========================================================================
+// Başar Toprak Delen — Layout 1 Split-Screen Runtime
+// ==========================================================================
 
 document.addEventListener('DOMContentLoaded', function () {
-    // Initialize all components
-    initLanguageToggle();
     initThemeToggle();
-    initMobileMenu();
-    initHeaderScroll();
-    initImageCarousel();
-    initSmoothScroll();
+    initLanguageToggle();
+    initMobileSidebar();
+    initImageCarousels();
+    initProjectFilters();
     initCVDownload();
-    initProjectModals();
+    initCopyEmail();
 });
 
-// ========================================
-// Theme (Dark/Light) System
-// ========================================
+// ==========================================================================
+// Theme System (Light Warm Stone / Dark Warm Charcoal) with Labeled Pill
+// ==========================================================================
 function initThemeToggle() {
-    const themeBtn = document.getElementById('theme-toggle');
-    if (!themeBtn) return;
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    applyTheme(savedTheme);
 
-    const sunIcon = themeBtn.querySelector('.sun-icon');
-    const moonIcon = themeBtn.querySelector('.moon-icon');
+    document.querySelectorAll('.js-theme-toggle').forEach(btn => {
+        btn.addEventListener('click', function () {
+            const current = document.documentElement.getAttribute('data-theme') || 'light';
+            const next = current === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme', next);
+            applyTheme(next);
+        });
+    });
+}
 
-    // Check localStorage or OS preference
-    const savedTheme = localStorage.getItem('theme');
-    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-
-    if (savedTheme === 'light' || (!savedTheme && prefersLight)) {
-        document.documentElement.setAttribute('data-theme', 'light');
-        sunIcon.style.display = 'block';
-        moonIcon.style.display = 'none';
-    }
-
-    themeBtn.addEventListener('click', () => {
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-
-        document.documentElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-
-        if (newTheme === 'light') {
-            sunIcon.style.display = 'block';
-            moonIcon.style.display = 'none';
-        } else {
-            sunIcon.style.display = 'none';
-            moonIcon.style.display = 'block';
+function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.querySelectorAll('.js-theme-toggle').forEach(btn => {
+        const sun = btn.querySelector('.sun-icon');
+        const moon = btn.querySelector('.moon-icon');
+        const label = btn.querySelector('.js-theme-label');
+        if (sun && moon) {
+            sun.style.display = theme === 'dark' ? 'block' : 'none';
+            moon.style.display = theme === 'dark' ? 'none' : 'block';
+        }
+        if (label) {
+            // Show what clicking will switch to (or current mode clearly): show target mode next to icon
+            const key = theme === 'dark' ? 'util.light' : 'util.dark';
+            const fallback = theme === 'dark' ? 'Light' : 'Dark';
+            label.textContent = t(key, fallback);
         }
     });
 }
 
-// ========================================
-// Language Toggle System
-// ========================================
+// ==========================================================================
+// Language Toggle (EN / TR)
+// ==========================================================================
 function initLanguageToggle() {
-    const langBtns = document.querySelectorAll('.lang-btn');
     const savedLang = localStorage.getItem('preferred-language') || 'en';
-
-    // Set initial language
     setLanguage(savedLang);
     updateLangButtons(savedLang);
 
-    // Add click handlers
-    langBtns.forEach(btn => {
+    document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.addEventListener('click', function () {
             const lang = this.dataset.lang;
+            localStorage.setItem('preferred-language', lang);
             setLanguage(lang);
             updateLangButtons(lang);
-            localStorage.setItem('preferred-language', lang);
+            // Refresh theme pill label in new language
+            applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
         });
     });
 }
 
 function setLanguage(lang) {
-    const elements = document.querySelectorAll('[data-i18n]');
+    if (typeof translations === 'undefined' || !translations[lang]) return;
 
-    elements.forEach(el => {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.dataset.i18n;
-        if (translations[lang] && translations[lang][key]) {
+        if (translations[lang][key]) {
             el.textContent = translations[lang][key];
         }
     });
 
-    // Update HTML lang attribute
     document.documentElement.lang = lang;
 }
 
 function updateLangButtons(activeLang) {
-    const langBtns = document.querySelectorAll('.lang-btn');
-    langBtns.forEach(btn => {
+    document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.lang === activeLang);
     });
 }
 
-// ========================================
-// Mobile Menu
-// ========================================
-function initMobileMenu() {
-    const menuBtn = document.getElementById('mobile-menu-btn');
-    const mobileNav = document.getElementById('mobile-nav');
-    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+function t(key, fallback) {
+    const lang = localStorage.getItem('preferred-language') || 'en';
+    if (typeof translations !== 'undefined' && translations[lang] && translations[lang][key]) {
+        return translations[lang][key];
+    }
+    return fallback;
+}
 
-    if (!menuBtn || !mobileNav) return;
+// ==========================================================================
+// Mobile Slide-Out Sidebar (<= 980px)
+// ==========================================================================
+function initMobileSidebar() {
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const sidebar = document.getElementById('sidebar');
+    if (!menuBtn || !sidebar) return;
 
     menuBtn.addEventListener('click', function () {
-        this.classList.toggle('active');
-        mobileNav.classList.toggle('active');
-        document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+        const isOpen = sidebar.classList.toggle('open');
+        this.classList.toggle('active', isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : '';
     });
 
-    // Close menu when clicking a link
-    mobileLinks.forEach(link => {
+    sidebar.querySelectorAll('a:not(.cv-btn)').forEach(link => {
         link.addEventListener('click', function () {
+            sidebar.classList.remove('open');
             menuBtn.classList.remove('active');
-            mobileNav.classList.remove('active');
             document.body.style.overflow = '';
         });
     });
 }
 
-// ========================================
-// Header Scroll Effect
-// ========================================
-function initHeaderScroll() {
-    const header = document.getElementById('header');
-    if (!header) return;
-
-    let lastScroll = 0;
-
-    window.addEventListener('scroll', function () {
-        const currentScroll = window.pageYOffset;
-
-        // Add/remove scrolled class
-        if (currentScroll > 50) {
-            header.classList.add('scrolled');
-        } else {
-            header.classList.remove('scrolled');
-        }
-
-        lastScroll = currentScroll;
-    });
-}
-
-// ========================================
-// Image Carousel for Project Cards
-// ========================================
-function initImageCarousel() {
-    const carousels = document.querySelectorAll('.image-carousel');
-
-    carousels.forEach(carousel => {
+// ==========================================================================
+// Multi-Image Stage Carousels
+// ==========================================================================
+function initImageCarousels() {
+    document.querySelectorAll('.image-carousel').forEach(carousel => {
         const images = carousel.querySelectorAll('.carousel-img');
         const dots = carousel.querySelectorAll('.dot');
-        let currentIndex = 0;
-        let autoPlayInterval;
-
         if (images.length <= 1) return;
 
-        // Auto-play function
-        function startAutoPlay() {
-            autoPlayInterval = setInterval(() => {
-                currentIndex = (currentIndex + 1) % images.length;
-                updateCarousel();
-            }, 4000);
+        let index = 0;
+        let timer = null;
+
+        function render() {
+            images.forEach((img, i) => img.classList.toggle('active', i === index));
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
         }
 
-        function stopAutoPlay() {
-            clearInterval(autoPlayInterval);
+        function start() {
+            stop();
+            timer = setInterval(() => {
+                index = (index + 1) % images.length;
+                render();
+            }, 4400);
         }
 
-        function updateCarousel() {
-            images.forEach((img, i) => {
-                img.classList.toggle('active', i === currentIndex);
-            });
-            dots.forEach((dot, i) => {
-                dot.classList.toggle('active', i === currentIndex);
-            });
+        function stop() {
+            if (timer) clearInterval(timer);
         }
 
-        // Dot click handlers
         dots.forEach((dot, i) => {
-            dot.addEventListener('click', () => {
-                currentIndex = i;
-                updateCarousel();
-                stopAutoPlay();
-                startAutoPlay();
+            dot.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                index = i;
+                render();
+                start();
             });
         });
 
-        // Pause on hover
-        carousel.addEventListener('mouseenter', stopAutoPlay);
-        carousel.addEventListener('mouseleave', startAutoPlay);
-
-        // Start autoplay
-        startAutoPlay();
+        carousel.addEventListener('mouseenter', stop);
+        carousel.addEventListener('mouseleave', start);
+        start();
     });
 }
 
-// ========================================
-// Smooth Scroll
-// ========================================
-function initSmoothScroll() {
-    const links = document.querySelectorAll('a[href^="#"]');
+// ==========================================================================
+// Project Category Filter Tabs
+// ==========================================================================
+function initProjectFilters() {
+    const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
+    const items = document.querySelectorAll('.filter-item[data-category]');
+    if (!filterBtns.length || !items.length) return;
 
-    links.forEach(link => {
-        link.addEventListener('click', function (e) {
-            const href = this.getAttribute('href');
-            if (href === '#') return;
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', function () {
+            const filter = this.dataset.filter;
+            filterBtns.forEach(b => b.classList.toggle('active', b === this));
 
-            e.preventDefault();
-
-            const target = document.querySelector(href);
-            if (target) {
-                const headerHeight = document.getElementById('header').offsetHeight;
-                const targetPosition = target.offsetTop - headerHeight;
-
-                window.scrollTo({
-                    top: targetPosition,
-                    behavior: 'smooth'
-                });
-            }
+            items.forEach(item => {
+                const cats = (item.dataset.category || '').split(/\s+/);
+                const show = filter === 'all' || cats.includes(filter);
+                item.style.display = show ? '' : 'none';
+            });
         });
     });
 }
 
-// ========================================
-// CV Download Handler
-// ========================================
+// ==========================================================================
+// Smart CV Download (EN -> CV_EN.pdf, TR -> CV_TR.pdf)
+// ==========================================================================
 function initCVDownload() {
-    const cvButtons = document.querySelectorAll('.cv-btn');
-
-    cvButtons.forEach(btn => {
+    document.querySelectorAll('.cv-btn').forEach(btn => {
         btn.addEventListener('click', function (e) {
             e.preventDefault();
-
-            // Get current language and build CV path
             const currentLang = localStorage.getItem('preferred-language') || 'en';
-            const cvPath = `assets/cv/CV_${currentLang.toUpperCase()}.pdf`;
-
-            // Open CV in new tab
-            window.open(cvPath, '_blank');
-
-            // Show confirmation toast
-            const message = currentLang === 'tr'
-                ? 'CV indiriliyor...'
-                : 'Downloading CV...';
-            showToast(message);
+            const cvPath = currentLang === 'tr' ? 'assets/cv/CV_TR.pdf' : 'assets/cv/CV_EN.pdf';
+            window.open(cvPath, '_blank', 'noopener');
+            showToast(t('toast.cv', 'Opening PDF resume...'));
         });
     });
 }
 
-// ========================================
-// Toast Notification
-// ========================================
-function showToast(message) {
-    // Remove existing toast
-    const existingToast = document.querySelector('.toast');
-    if (existingToast) {
-        existingToast.remove();
-    }
-
-    // Create toast
-    const toast = document.createElement('div');
-    toast.className = 'toast';
-    toast.textContent = message;
-    toast.style.cssText = `
-        position: fixed;
-        bottom: 20px;
-        left: 50%;
-        transform: translateX(-50%);
-        background: var(--color-bg-card, #1E1E1E);
-        color: var(--color-text-primary, #FFFFFF);
-        padding: 12px 24px;
-        border-radius: 8px;
-        border: 1px solid var(--color-border, #2A2A2A);
-        font-size: 14px;
-        z-index: 10000;
-        animation: toastIn 0.3s ease, toastOut 0.3s ease 2.7s forwards;
-    `;
-
-    // Add animation keyframes if not exists
-    if (!document.getElementById('toast-styles')) {
-        const style = document.createElement('style');
-        style.id = 'toast-styles';
-        style.textContent = `
-            @keyframes toastIn {
-                from { opacity: 0; transform: translateX(-50%) translateY(20px); }
-                to { opacity: 1; transform: translateX(-50%) translateY(0); }
-            }
-            @keyframes toastOut {
-                from { opacity: 1; transform: translateX(-50%) translateY(0); }
-                to { opacity: 0; transform: translateX(-50%) translateY(20px); }
-            }
-        `;
-        document.head.appendChild(style);
-    }
-
-    document.body.appendChild(toast);
-
-    // Remove after animation
-    setTimeout(() => {
-        toast.remove();
-    }, 3000);
-}
-
-// ========================================
-// Intersection Observer for Animations
-// ========================================
-function initScrollAnimations() {
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.1
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('animate-in');
-                observer.unobserve(entry.target);
+// ==========================================================================
+// Copy Email Helper
+// ==========================================================================
+function initCopyEmail() {
+    document.querySelectorAll('.copy-email-btn').forEach(btn => {
+        btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            const email = this.dataset.email || 'toprakdelen0@gmail.com';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).then(() => {
+                    showToast(t('toast.copied', 'Email copied to clipboard'));
+                });
+            } else {
+                window.location.href = 'mailto:' + email;
             }
         });
-    }, observerOptions);
-
-    // Observe elements
-    const animateElements = document.querySelectorAll('.project-card, .coming-soon-card, .contact-link');
-    animateElements.forEach(el => observer.observe(el));
+    });
 }
 
-// Modal Logic Removed for Multi-Page Refactor
+function showToast(message) {
+    const existing = document.querySelector('.btd-toast');
+    if (existing) existing.remove();
+
+    const toast = document.createElement('div');
+    toast.className = 'btd-toast';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+        toast.remove();
+    }, 2800);
+}

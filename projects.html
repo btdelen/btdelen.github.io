@@ -5,247 +5,460 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects | Başar Toprak Delen</title>
-    <meta name="description" content="Portfolio projects of Başar Toprak Delen - Embedded Systems & Robotics Engineer">
+    <meta name="description"
+        content="Engineering projects by Başar Toprak Delen across embedded systems, electronic circuit & PCB design, closed-loop control, and automation.">
 
-    <!-- OpenGraph SEO -->
-    <meta property="og:title" content="Projects | Başar Toprak Delen">
-    <meta property="og:description" content="Explore my embedded systems, robotics, and PCB design projects.">
-    <meta property="og:type" content="website">
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
 
-    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23171715'/><circle cx='74' cy='26' r='10' fill='%23D95D39'/><text x='16' y='68' font-family='monospace' font-weight='700' font-size='38' fill='%23F4F1EA'>BT</text></svg>">
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+        rel="stylesheet">
 
-    <!-- Styles -->
     <link rel="stylesheet" href="styles.css">
-    <style>
-        /* Projects Page Specific Styles */
-        .projects-page-hero {
-            padding: 160px 0 80px;
-            text-align: center;
-        }
-
-        .filters {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 40px;
-            flex-wrap: wrap;
-        }
-
-        .filter-btn {
-            background: var(--color-bg-light);
-            border: 1px solid var(--color-border);
-            color: var(--color-text-secondary);
-            padding: 8px 16px;
-            border-radius: 20px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-family: inherit;
-        }
-
-        .filter-btn.active,
-        .filter-btn:hover {
-            background: var(--color-primary);
-            color: #fff;
-            border-color: var(--color-primary);
-        }
-    </style>
 </head>
 
 <body>
-    <!-- Header -->
-    <header class="header" id="header">
-        <div class="header-container">
-            <a href="index.html" class="logo">
-                <span class="logo-text">BTD</span>
-                <span class="logo-dot"></span>
-            </a>
+    <div class="mobile-topbar">
+        <a href="index.html" class="brand-stamp">
+            <span>BTD</span>
+            <span class="brand-dot"></span>
+        </a>
+        <div style="display: inline-flex; align-items: center; gap: 8px;">
+            <div class="lang-switch" role="group" aria-label="Language">
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="tr">TR</button>
+            </div>
+            <button class="theme-pill-btn js-theme-toggle" aria-label="Toggle color theme">
+                <svg class="sun-icon" viewBox="0 0 24 24" style="display: none;">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <span class="js-theme-label">Dark</span>
+            </button>
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
 
-            <nav class="nav">
-                <a href="index.html" class="nav-link" data-i18n="nav.home">Home</a>
-                <a href="projects.html" class="nav-link active" data-i18n="nav.projects">Projects</a>
-                <a href="pcb-circuit-design.html" class="nav-link" data-i18n="nav.pcb">PCB Design</a>
-                <a href="ios-development.html" class="nav-link" data-i18n="nav.ios">iOS Development</a>
-                <a href="workshop.html" class="nav-link" data-i18n="nav.workshop">Workshop</a>
-                <a href="3d-cad.html" class="nav-link" data-i18n="nav.cad">3D CAD</a>
-                <a href="resume.html" class="nav-link" data-i18n="nav.resume">Resume</a>
-                <a href="contact.html" class="nav-link" data-i18n="nav.contact">Contact</a>
-            </nav>
+    <div class="split-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-brand-row">
+                    <a href="index.html" class="brand-stamp">
+                        <span>BTD</span>
+                        <span class="brand-dot"></span>
+                    </a>
+                    <span class="status-pill">
+                        <span class="status-dot"></span>
+                        <span data-i18n="sb.status">Open to Roles</span>
+                    </span>
+                </div>
 
-            <div class="header-actions">
-                <!-- Theme Toggle -->
-                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Dark/Light Mode">
-                    <svg class="sun-icon" viewBox="0 0 24 24" style="display: none;">
-                        <circle cx="12" cy="12" r="5"></circle>
-                        <line x1="12" y1="1" x2="12" y2="3"></line>
-                        <line x1="12" y1="21" x2="12" y2="23"></line>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                        <line x1="1" y1="12" x2="3" y2="12"></line>
-                        <line x1="21" y1="12" x2="23" y2="12"></line>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                    </svg>
-                    <svg class="moon-icon" viewBox="0 0 24 24">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
-                </button>
+                <div>
+                    <h2 class="sidebar-name">Başar Toprak Delen</h2>
+                    <p class="sidebar-title" data-i18n="sb.title">Electrical & Electronics Engineer</p>
+                    <p class="sidebar-focus" data-i18n="sb.focus">Embedded Systems • Electronic Circuit Design • Control
+                        & Automation</p>
+                </div>
 
-                <div class="lang-toggle">
-                    <button class="lang-btn active" data-lang="en">EN</button>
-                    <span class="lang-divider">|</span>
-                    <button class="lang-btn" data-lang="tr">TR</button>
+                <p class="sidebar-bio" data-i18n="sb.bio">
+                    Developing end-to-end hardware and firmware across embedded systems, custom electronic circuit & PCB
+                    design, closed-loop control, and industrial automation.
+                </p>
+
+                <div class="sidebar-nav-section">
+                    <nav class="sidebar-nav" aria-label="Primary Navigation">
+                        <a href="index.html" class="sidebar-link">
+                            <span class="sidebar-link-left">
+                                <span class="sidebar-num">01</span>
+                                <span data-i18n="nav.home">Overview</span>
+                            </span>
+                        </a>
+                        <a href="projects.html" class="sidebar-link active">
+                            <span class="sidebar-link-left">
+                                <span class="sidebar-num">02</span>
+                                <span data-i18n="nav.projects">Projects</span>
+                            </span>
+                            <span class="sidebar-count">[4]</span>
+                        </a>
+                        <a href="resume.html" class="sidebar-link">
+                            <span class="sidebar-link-left">
+                                <span class="sidebar-num">03</span>
+                                <span data-i18n="nav.resume">Resume</span>
+                            </span>
+                        </a>
+                        <a href="contact.html" class="sidebar-link">
+                            <span class="sidebar-link-left">
+                                <span class="sidebar-num">04</span>
+                                <span data-i18n="nav.contact">Contact</span>
+                            </span>
+                        </a>
+                    </nav>
+
+                    <!-- Expected / Upcoming Categories -->
+                    <div class="sidebar-subnav-wrap">
+                        <span class="sidebar-subnav-heading" data-i18n="sb.upcomingHeading">Upcoming / Lab</span>
+                        <nav class="sidebar-nav" aria-label="Upcoming Categories">
+                            <a href="ios-development.html" class="sidebar-sublink">
+                                <span data-i18n="nav.ios">iOS Development</span>
+                                <span class="soon-tag" data-i18n="sb.soon">Soon</span>
+                            </a>
+                            <a href="3d-cad.html" class="sidebar-sublink">
+                                <span data-i18n="nav.cad">3D CAD</span>
+                                <span class="soon-tag" data-i18n="sb.soon">Soon</span>
+                            </a>
+                            <a href="workshop.html" class="sidebar-sublink">
+                                <span data-i18n="nav.workshop">Workshop</span>
+                                <span class="soon-tag" data-i18n="sb.soon">Soon</span>
+                            </a>
+                        </nav>
+                    </div>
                 </div>
             </div>
 
-            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </header>
+            <div class="sidebar-bottom">
+                <a href="#" class="btn btn-primary btn-block cv-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span data-i18n="sb.cv">Download Resume (PDF)</span>
+                </a>
 
-    <!-- Mobile Navigation -->
-    <div class="mobile-nav" id="mobile-nav">
-        <nav class="mobile-nav-links">
-            <a href="index.html" class="mobile-nav-link" data-i18n="nav.home">Home</a>
-            <a href="projects.html" class="mobile-nav-link active" data-i18n="nav.projects">Projects</a>
-            <a href="pcb-circuit-design.html" class="mobile-nav-link" data-i18n="nav.pcb">PCB Design</a>
-            <a href="ios-development.html" class="mobile-nav-link" data-i18n="nav.ios">iOS Development</a>
-            <a href="workshop.html" class="mobile-nav-link" data-i18n="nav.workshop">Workshop</a>
-            <a href="3d-cad.html" class="mobile-nav-link" data-i18n="nav.cad">3D CAD</a>
-            <a href="resume.html" class="mobile-nav-link" data-i18n="nav.resume">Resume</a>
-            <a href="contact.html" class="mobile-nav-link" data-i18n="nav.contact">Contact</a>
-        </nav>
-    </div>
-
-    <main>
-        <section class="projects-page-hero">
-            <div class="section-container">
-                <span class="section-label" data-i18n="projects.label">Featured Work</span>
-                <h1 class="section-title" data-i18n="projects.title" style="margin-bottom: 24px;">Projects</h1>
-                <p class="section-description" data-i18n="projects.description"
-                    style="max-width: 600px; margin: 0 auto;">
-                    A selection of my embedded systems and robotics projects
-                </p>
+                <div class="sidebar-quick-links">
+                    <a href="https://github.com/btdelen" target="_blank" rel="noopener" class="quick-social-link">
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://linkedin.com/in/btdelen" target="_blank" rel="noopener" class="quick-social-link">
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="mailto:toprakdelen0@gmail.com" class="quick-social-link">
+                        <span data-i18n="util.email">Email</span>
+                    </a>
+                </div>
             </div>
-        </section>
+        </aside>
 
-        <!-- Projects Section -->
-        <section class="projects" id="projects" style="padding-top: 0;">
-            <div class="section-container">
+        <div class="stream-workspace">
+            <header class="workspace-utility-bar">
+                <div class="utility-left">
+                    <span data-i18n="stream.headerHome">Selected Engineering Work // Stream View</span>
+                    <span class="utility-divider">•</span>
+                    <span data-i18n="stream.location">Konya, Türkiye</span>
+                </div>
 
+                <div class="utility-controls">
+                    <div class="lang-switch" role="group" aria-label="Language Switch">
+                        <button class="lang-btn active" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="tr">TR</button>
+                    </div>
 
-                <div class="projects-grid">
-                    <!-- Robot Arm Project -->
-                    <article class="project-card filter-item" data-category="hardware embedded">
-                        <div class="project-image">
-                            <div class="image-carousel" id="robot-arm-carousel">
-                                <img src="assets/images/robot-arm/control_center.png" alt="Robot Arm Control Center"
+                    <button class="theme-pill-btn js-theme-toggle" aria-label="Toggle Dark or Light Mode">
+                        <svg class="sun-icon" viewBox="0 0 24 24" style="display: none;">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="moon-icon" viewBox="0 0 24 24">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                        <span class="js-theme-label">Dark</span>
+                    </button>
+
+                    <a href="#" class="btn btn-secondary btn-sm cv-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span data-i18n="util.cvShort">Resume PDF</span>
+                    </a>
+                </div>
+            </header>
+            <main class="stream-container">
+                <div class="page-intro">
+                    <div>
+                        <span class="stream-eyebrow stream-eyebrow--accent" data-i18n="projects.eyebrow">Engineering
+                            Archive // 04 Builds</span>
+                        <h1 class="page-h1" data-i18n="projects.title">Projects</h1>
+                        <p class="page-lead" data-i18n="projects.lead">
+                            Custom STM32 circuit boards, power electronics, closed-loop control firmware, and
+                            vision-guided automation.
+                        </p>
+                    </div>
+
+                    <div class="filter-bar" role="tablist">
+                        <button class="filter-btn active" data-filter="all" data-i18n="filter.all">All (4)</button>
+                        <button class="filter-btn" data-filter="pcb" data-i18n="filter.pcb">Electronic Circuits & PCB
+                            (2)</button>
+                        <button class="filter-btn" data-filter="control" data-i18n="filter.control">Control, Robotics &
+                            Automation (2)</button>
+                    </div>
+                </div>
+
+                <div class="showcase-stream">
+                    <!-- 01: FOC BLDC -->
+                    <article class="showcase-entry filter-item" data-category="pcb">
+                        <div class="showcase-meta">
+                            <span class="showcase-index" data-i18n="p1.cat">01 / Power Electronics & Electronic Circuit
+                                Design</span>
+                            <span class="showcase-year">2026</span>
+                        </div>
+                        <h2 class="showcase-title">
+                            <a href="project-motordriver.html" data-i18n="p1.title">STM32G431 3-Phase FOC BLDC Motor
+                                Drive</a>
+                        </h2>
+                        <div class="showcase-stage">
+                            <div class="image-carousel">
+                                <img src="assets/images/motor_driver/pcb3d.png" alt="BLDC Driver 3D PCB"
                                     class="carousel-img active">
-                                <img src="assets/images/robot-arm/manual_joints.png" alt="Robot Arm Manual Control"
+                                <img src="assets/images/motor_driver/pcblayoutfront.png" alt="BLDC Driver Top Copper"
                                     class="carousel-img">
-                                <img src="assets/images/robot-arm/vision_feed.png" alt="Robot Arm Vision Feed"
+                                <img src="assets/images/motor_driver/pcblayoutback.png" alt="BLDC Driver Bottom Copper"
                                     class="carousel-img">
                                 <div class="carousel-dots">
-                                    <button class="dot active" data-index="0"></button>
-                                    <button class="dot" data-index="1"></button>
-                                    <button class="dot" data-index="2"></button>
+                                    <button class="dot active" aria-label="Slide 1"></button>
+                                    <button class="dot" aria-label="Slide 2"></button>
+                                    <button class="dot" aria-label="Slide 3"></button>
                                 </div>
                             </div>
                         </div>
-                        <div class="project-content">
-                            <div class="project-header">
-                                <span class="project-category" data-i18n="projects.category.robotics">Robotics</span>
-                                <span class="project-year">2026</span>
-                            </div>
-                            <h3 class="project-title">4-Axis Smart Robot Arm</h3>
-                            <p class="project-description" data-i18n="projects.robotarm.description">
-                                Voice-controlled robotic arm featuring Google Gemini AI integration,
-                                YOLOv8 object detection, and real-time computer vision for autonomous operations.
+                        <div class="specs-grid">
+                            <div class="spec-box"><span class="spec-lbl" data-i18n="p1.s1.l">MCU</span><span
+                                    class="spec-val" data-i18n="p1.s1.v">STM32G431C8Ux (170 MHz)</span></div>
+                            <div class="spec-box"><span class="spec-lbl" data-i18n="p1.s2.l">Power Stage</span><span
+                                    class="spec-val" data-i18n="p1.s2.v">3× IR2184 + 6× NMOS</span></div>
+                            <div class="spec-box"><span class="spec-lbl" data-i18n="p1.s3.l">Current Sensing</span><span
+                                    class="spec-val" data-i18n="p1.s3.v">3× 2 mΩ + Int. OPAMP1–3</span></div>
+                            <div class="spec-box"><span class="spec-lbl" data-i18n="p1.s4.l">Control I/O</span><span
+                                    class="spec-val" data-i18n="p1.s4.v">6N137 / PC817 Isolated</span></div>
+                        </div>
+                        <div class="showcase-footer">
+                            <p class="showcase-desc" data-i18n="p1.short">
+                                Custom 3-phase brushless DC motor controller built around the STM32G431C8Ux (170 MHz
+                                Cortex-M4F with CORDIC/FMAC) for Field-Oriented Control, featuring 3-shunt (2 mΩ)
+                                current sensing via internal op-amps, IR2184 gate drivers, and opto-isolated industrial
+                                Step/Dir/Alarm I/O.
                             </p>
-                            <div class="project-tech">
-                                <span class="tech-tag">Python</span>
-                                <span class="tech-tag">OpenCV</span>
-                                <span class="tech-tag">Arduino</span>
-                            </div>
-                            <div class="project-links" style="margin-top: 20px;">
-                                <a href="project-robot-arm.html" class="btn btn-primary"
-                                    style="width: 100%; justify-content: center;">
-                                    <span data-i18n="projects.viewDetails">View Details</span>
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2">
-                                        <line x1="5" y1="12" x2="19" y2="12" />
-                                        <polyline points="12 5 19 12 12 19" />
-                                    </svg>
-                                </a>
+                            <div class="showcase-actions">
+                                <a href="project-motordriver.html" class="btn btn-dark btn-sm"><span
+                                        data-i18n="btn.caseStudy">Read Case Study</span></a>
+                                <a href="assets/images/motor_driver/motor_driver_schematics.pdf" target="_blank"
+                                    class="btn btn-ghost btn-sm" data-i18n="btn.schematics">Schematics (PDF)</a>
+                                <a href="https://github.com/btdelen/stm32-bldc-motor-driver" target="_blank"
+                                    rel="noopener" class="btn btn-ghost btn-sm" data-i18n="btn.github">GitHub Repo</a>
                             </div>
                         </div>
                     </article>
 
-
-                    <!-- Ball Balancer Project -->
-                    <article class="project-card filter-item" data-category="embedded hardware">
-                        <div class="project-image">
-                            <img src="assets/images/ball-balancer/836f9c6f-819e-4976-a10b-f5d4d2fe54f9.jpeg"
-                                alt="Ball Balancer Project" class="project-img">
+                    <!-- 02: CNC Mainboard -->
+                    <article class="showcase-entry filter-item" data-category="pcb">
+                        <div class="showcase-meta">
+                            <span class="showcase-index" data-i18n="p2.cat">02 / Motion Control, PCB &
+                                Mechatronics</span>
+                            <span class="showcase-year">2026</span>
                         </div>
-                        <div class="project-content">
-                            <div class="project-header">
-                                <span class="project-category" data-i18n="projects.category.control">Control Systems</span>
-                                <span class="project-year">2025</span>
+                        <h2 class="showcase-title">
+                            <a href="project-mainboard.html" data-i18n="p2.title">STM32F401 4-Axis CNC Controller &
+                                Fixed-Gantry PCB Mill</a>
+                        </h2>
+                        <div class="showcase-stage">
+                            <div class="image-carousel">
+                                <img src="assets/images/mainboard/pcb3d.png" alt="CNC Mainboard 3D Render"
+                                    class="carousel-img active">
+                                <img src="assets/images/mainboard/pcb_cnc_machine_views.png" alt="CNC 3D Assembly"
+                                    class="carousel-img">
+                                <img src="assets/images/mainboard/pcblayoutfront.png" alt="Mainboard Top Copper"
+                                    class="carousel-img">
+                                <img src="assets/images/mainboard/Sheet_1_General_Assembly.png"
+                                    alt="A3 Technical Drawing" class="carousel-img">
+                                <div class="carousel-dots">
+                                    <button class="dot active" aria-label="Slide 1"></button>
+                                    <button class="dot" aria-label="Slide 2"></button>
+                                    <button class="dot" aria-label="Slide 3"></button>
+                                    <button class="dot" aria-label="Slide 4"></button>
+                                </div>
                             </div>
-                            <h3 class="project-title">STM32 PID Ball Balancer</h3>
-                            <p class="project-description" data-i18n="projects.balancer.description">
-                                Real-time ball balancing system using PID control algorithm, Sharp IR sensor
-                                feedback, and UART telemetry for live tuning and monitoring.
+                        </div>
+                        <div class="specs-grid">
+                            <div class="spec-box"><span class="spec-lbl" data-i18n="p2.s1.l">Controller MCU</span><span
+                                    class="spec-val" data-i18n="p2.s1.v">STM32F401RETx (24V PCB)</span></div>
+                            <div class="spec-box"><span class="spec-lbl" data-i18n="p2.s2.l">Axes & Load</span><span
+                                    class="spec-val" data-i18n="p2.s2.v">4× Stepper + TC4427/IRLZ44N</span></div>
+                            <div class="spec-box"><span class="spec-lbl" data-i18n="p2.s3.l">CNC Mechanics</span><span
+                                    class="spec-val" data-i18n="p2.s3.v">MGN12H Rails + T8 Leadscrews</span></div>
+                            <div class="spec-box"><span class="spec-lbl" data-i18n="p2.s4.l">Spindle</span><span
+                                    class="spec-val" data-i18n="p2.s4.v">48V 200W 12,000 RPM ER11</span></div>
+                        </div>
+                        <div class="showcase-footer">
+                            <p class="showcase-desc" data-i18n="p2.short">
+                                Open-source hardware combining a custom 100×100 mm STM32F401RE 24V motion control
+                                mainboard (KiCad) with a rigid, beltless fixed-gantry PCB milling CNC machine built on
+                                MGN12H linear rails, T8 anti-backlash leadscrews, and an isolated 48V 12,000 RPM ER11
+                                spindle.
                             </p>
-                            <div class="project-tech">
-                                <span class="tech-tag">STM32</span>
-                                <span class="tech-tag">C</span>
-                                <span class="tech-tag">PID Control</span>
+                            <div class="showcase-actions">
+                                <a href="project-mainboard.html" class="btn btn-dark btn-sm"><span
+                                        data-i18n="btn.caseStudy">Read Case Study</span></a>
+                                <a href="assets/images/mainboard/mainboard_schematics.pdf" target="_blank"
+                                    class="btn btn-ghost btn-sm" data-i18n="btn.schematics">Schematics (PDF)</a>
+                                <a href="https://github.com/btdelen/stm32-cnc-mainboard" target="_blank" rel="noopener"
+                                    class="btn btn-ghost btn-sm" data-i18n="btn.github">GitHub Repo</a>
                             </div>
-                            <div class="project-links" style="margin-top: 20px;">
-                                <a href="project-ball-balancer.html" class="btn btn-primary"
-                                    style="width: 100%; justify-content: center;">
-                                    <span data-i18n="projects.viewDetails">View Details</span>
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2">
-                                        <line x1="5" y1="12" x2="19" y2="12" />
-                                        <polyline points="12 5 19 12 12 19" />
-                                    </svg>
-                                </a>
+                        </div>
+                    </article>
+
+                    <!-- 03: L.A.V.O.O.K. -->
+                    <article class="showcase-entry filter-item" data-category="control">
+                        <div class="showcase-meta">
+                            <span class="showcase-index" data-i18n="p3.cat">03 / Robotics, Kinematics & Automation
+                                Software</span>
+                            <span class="showcase-year">2026</span>
+                        </div>
+                        <h2 class="showcase-title">
+                            <a href="project-robot-arm.html" data-i18n="p3.title">L.A.V.O.O.K. — AI Vision & Voice
+                                Robotic Control Suite</a>
+                        </h2>
+                        <div class="showcase-stage">
+                            <div class="image-carousel">
+                                <img src="assets/images/robot-arm/control_center_6dof.png"
+                                    alt="L.A.V.O.O.K. 6-DOF Control Center" class="carousel-img active">
+                                <img src="assets/images/robot-arm/manual_joints_6dof.png"
+                                    alt="L.A.V.O.O.K. 6-DOF Manual Joints" class="carousel-img">
+                                <img src="assets/images/robot-arm/control_center.png"
+                                    alt="L.A.V.O.O.K. 4-DOF Control Center" class="carousel-img">
+                                <img src="assets/images/robot-arm/vision_feed.png" alt="YOLOv8 Vision Feed"
+                                    class="carousel-img">
+                                <img src="assets/images/robot-arm/robot_photo_1.jpg" alt="4-DOF Robotic Arm Hardware"
+                                    class="carousel-img carousel-img--cover">
+                                <div class="carousel-dots">
+                                    <button class="dot active" aria-label="Slide 1"></button>
+                                    <button class="dot" aria-label="Slide 2"></button>
+                                    <button class="dot" aria-label="Slide 3"></button>
+                                    <button class="dot" aria-label="Slide 4"></button>
+                                    <button class="dot" aria-label="Slide 5"></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="specs-grid">
+                            <div class="spec-box"><span class="spec-lbl" data-i18n="p3.s1.l">Kinematics</span><span
+                                    class="spec-val" data-i18n="p3.s1.v">4-DOF Active | 6-DOF Ready</span></div>
+                            <div class="spec-box"><span class="spec-lbl" data-i18n="p3.s2.l">Vision & AI</span><span
+                                    class="spec-val" data-i18n="p3.s2.v">YOLOv8 (MPS GPU) + Gemini</span></div>
+                            <div class="spec-box"><span class="spec-lbl" data-i18n="p3.s3.l">Controller</span><span
+                                    class="spec-val" data-i18n="p3.s3.v">Arduino Mega 2560</span></div>
+                            <div class="spec-box"><span class="spec-lbl" data-i18n="p3.s4.l">Transport</span><span
+                                    class="spec-val" data-i18n="p3.s4.v">115200 Serial & ESP-01 Wi-Fi</span></div>
+                        </div>
+                        <div class="showcase-footer">
+                            <p class="showcase-desc" data-i18n="p3.short">
+                                Language-Assisted Vision & Object Oriented Kinematics: an industrial night-mode robotic
+                                arm control suite uniting Google Gemini natural-language task routing, GPU-accelerated
+                                YOLOv8 vision, live 2D kinematic telemetry, and instant 4-DOF / 6-DOF profile switching.
+                            </p>
+                            <div class="showcase-actions">
+                                <a href="project-robot-arm.html" class="btn btn-dark btn-sm"><span
+                                        data-i18n="btn.caseStudy">Read Case Study</span></a>
+                                <a href="https://github.com/btdelen/lavook-robot-arm" target="_blank" rel="noopener"
+                                    class="btn btn-ghost btn-sm" data-i18n="btn.github">GitHub Repo</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 04: PID Ball Balancer -->
+                    <article class="showcase-entry filter-item" data-category="control">
+                        <div class="showcase-meta">
+                            <span class="showcase-index" data-i18n="p4.cat">04 / Closed-Loop Control Systems & Embedded
+                                C</span>
+                            <span class="showcase-year">2025</span>
+                        </div>
+                        <h2 class="showcase-title">
+                            <a href="project-ball-balancer.html" data-i18n="p4.title">STM32 Closed-Loop PID Ball-on-Beam
+                                Balancer</a>
+                        </h2>
+                        <div class="showcase-stage">
+                            <div class="image-carousel">
+                                <img src="assets/images/ball-balancer/836f9c6f-819e-4976-a10b-f5d4d2fe54f9.jpeg"
+                                    alt="Ball Balancer Hardware" class="carousel-img carousel-img--cover active">
+                                <img src="assets/images/ball-balancer/schematic.png" alt="KiCad 9 Schematic"
+                                    class="carousel-img">
+                                <img src="assets/images/ball-balancer/a66fa855-94c9-4340-86fd-1482657639da.jpeg"
+                                    alt="Beam Mechanism" class="carousel-img carousel-img--cover">
+                                <div class="carousel-dots">
+                                    <button class="dot active" aria-label="Slide 1"></button>
+                                    <button class="dot" aria-label="Slide 2"></button>
+                                    <button class="dot" aria-label="Slide 3"></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="specs-grid">
+                            <div class="spec-box"><span class="spec-lbl" data-i18n="p4.s1.l">MCU</span><span
+                                    class="spec-val" data-i18n="p4.s1.v">STM32F103C8T6 (72 MHz)</span></div>
+                            <div class="spec-box"><span class="spec-lbl" data-i18n="p4.s2.l">Control Loop</span><span
+                                    class="spec-val" data-i18n="p4.s2.v">20.00 Hz TIM2 Discrete PID</span></div>
+                            <div class="spec-box"><span class="spec-lbl" data-i18n="p4.s3.l">Sensor & Filter</span><span
+                                    class="spec-val" data-i18n="p4.s3.v">Sharp IR (8× ADC + EMA)</span></div>
+                            <div class="spec-box"><span class="spec-lbl" data-i18n="p4.s4.l">Display & Link</span><span
+                                    class="spec-val" data-i18n="p4.s4.v">16×2 LCD + 115200 UART</span></div>
+                        </div>
+                        <div class="showcase-footer">
+                            <p class="showcase-desc" data-i18n="p4.short">
+                                Single-axis ball-on-beam control platform built on an STM32F103C8T6 running a
+                                deterministic 20 Hz hardware-timer PID loop with linearized Sharp IR feedback,
+                                derivative-on-measurement, WC1602A 16×2 LCD readout, and 115200-baud UART live tuning.
+                            </p>
+                            <div class="showcase-actions">
+                                <a href="project-ball-balancer.html" class="btn btn-dark btn-sm"><span
+                                        data-i18n="btn.caseStudy">Read Case Study</span></a>
+                                <a href="https://github.com/btdelen/STM32-PID-Balancer" target="_blank" rel="noopener"
+                                    class="btn btn-ghost btn-sm" data-i18n="btn.github">GitHub Repo</a>
                             </div>
                         </div>
                     </article>
                 </div>
-            </div>
-        </section>
-    </main>
+            </main>
 
-    <!-- Footer -->
-    <footer class="contact"
-        style="padding: 40px 0 20px; text-align: center; border-top: 1px solid var(--color-border); margin-top: 40px;">
-        <div class="section-container">
-            <p class="copyright">© 2026 Başar Toprak Delen. <span data-i18n="footer.rights">All rights reserved.</span>
-            </p>
-            <p class="footer-tagline" data-i18n="footer.tagline"
-                style="margin-top: 10px; color: var(--color-text-secondary);">Engineering Hardware & Software with
-                Precision</p>
+            <footer class="stream-footer">
+                <div>© 2026 Başar Toprak Delen. <span data-i18n="footer.rights">All rights reserved.</span></div>
+                <div class="stream-footer-links">
+                    <a href="https://github.com/btdelen" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://linkedin.com/in/btdelen" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="mailto:toprakdelen0@gmail.com" data-i18n="util.email">Email</a>
+                </div>
+            </footer>
         </div>
-    </footer>
+    </div>
 
-    <!-- Scripts -->
     <script src="translations.js"></script>
     <script src="script.js"></script>
-
 </body>
 
 </html>
